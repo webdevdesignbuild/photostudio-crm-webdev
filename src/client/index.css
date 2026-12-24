@@ -1,0 +1,1063 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --studio-font-family: var(--font-poppins), 'Poppins', system-ui, sans-serif;
+  }
+
+  html, body {
+    font-family: var(--studio-font-family, var(--font-poppins), 'Poppins', system-ui, sans-serif);
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: #6366f1;
+    color: #ffffff;
+  }
+}
+
+/* Global Studio Font Family Override — ensures selected font applies everywhere across the CRM */
+html[data-studio-font],
+html[data-studio-font] body,
+html[data-studio-font] .font-sans {
+  font-family: var(--studio-font-family, var(--font-poppins), 'Poppins', system-ui, sans-serif) !important;
+}
+
+html[data-studio-font] button,
+html[data-studio-font] input,
+html[data-studio-font] select,
+html[data-studio-font] textarea,
+html[data-studio-font] optgroup {
+  font-family: inherit;
+}
+
+/* Custom scrollbars - Dark Mode (Default) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+/* Glassmorphism surfaces - Dark Mode */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-dropdown {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Custom Animations */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s infinite ease-in-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* ==========================================================================
+   LIGHT MODE DESIGN SYSTEM — High Contrast & Flawless Legibility
+   ========================================================================== */
+
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Glass panels & cards in light mode */
+html.light .glass-panel {
+  background: #ffffff !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.03) !important;
+}
+
+html.light .glass-card {
+  background: #ffffff !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06) !important;
+}
+
+html.light .glass-dropdown {
+  background: #ffffff !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Background utilities in light mode */
+html.light .bg-slate-950,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50 {
+  background-color: #f8fafc !important;
+}
+
+html.light tr.bg-indigo-950\/20,
+html.light .bg-indigo-950\/20 {
+  background-color: #eef2ff !important;
+}
+
+html.light tr.bg-slate-950\/70,
+html.light .bg-slate-950\/70 {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-slate-900 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-900\/20,
+html.light .bg-slate-900\/40 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/60 {
+  background-color: #f8fafc !important;
+}
+
+/* Borders in light mode */
+html.light .border-indigo-500\/30,
+html.light .border-indigo-500\/40 {
+  border-color: #c7d2fe !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .border-slate-700,
+html.light .border-slate-700\/60 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Headings and primary text in light mode */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6 {
+  color: #0f172a !important;
+}
+
+/* Default text-white elements in light mode become crisp dark slate */
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+/* Clear readable gray scales */
+html.light .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light .text-slate-600 {
+  color: #475569 !important;
+}
+
+/* Vibrant high-contrast metric and accent colors on white cards */
+html.light .text-emerald-400 {
+  color: #059669 !important; /* emerald-600 */
+}
+
+html.light .text-indigo-400 {
+  color: #4f46e5 !important; /* indigo-600 */
+}
+
+html.light .text-indigo-300 {
+  color: #4338ca !important; /* indigo-700 - high contrast bold legibility */
+}
+
+html.light .text-rose-400 {
+  color: #e11d48 !important; /* rose-600 */
+}
+
+html.light .text-orange-400 {
+  color: #ea580c !important; /* orange-600 */
+}
+
+html.light .text-sky-400 {
+  color: #0284c7 !important; /* sky-600 */
+}
+
+html.light .text-purple-400 {
+  color: #7c3aed !important; /* purple-600 */
+}
+
+/* Badge backgrounds in light mode */
+html.light .bg-indigo-500\/15,
+html.light .bg-indigo-500\/10,
+html.light .bg-indigo-400\/10 {
+  background-color: #eef2ff !important;
+}
+
+html.light .bg-sky-400\/10,
+html.light .bg-sky-500\/10 {
+  background-color: #e0f2fe !important;
+}
+
+html.light .bg-purple-400\/10,
+html.light .bg-purple-500\/10 {
+  background-color: #f3e8ff !important;
+}
+
+html.light .bg-emerald-500\/10,
+html.light .bg-emerald-400\/10 {
+  background-color: #ecfdf5 !important;
+}
+
+html.light .bg-rose-500\/10,
+html.light .bg-rose-400\/10 {
+  background-color: #fff1f2 !important;
+}
+
+html.light .bg-orange-500\/10,
+html.light .bg-orange-500\/15 {
+  background-color: #fff7ed !important;
+}
+
+/* Inputs, selects, and textareas */
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 1px #6366f1 !important;
+}
+
+/* Table headers & rows */
+html.light thead,
+html.light thead.bg-slate-900 {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+html.light thead th {
+  color: #334155 !important;
+}
+
+/* Light Mode Table Row Hover & Interactive Overrides */
+html.light tbody tr.cursor-pointer:hover,
+html.light tbody tr:not(.drawer-row):hover,
+html.light tbody tr.hover\:bg-slate-100\/80:hover,
+html.light tbody tr.hover\:bg-slate-900\/60:hover,
+html.light tbody tr.hover\:bg-slate-900\/40:hover,
+html.light tbody tr.hover\:bg-slate-800\/40:hover,
+html.light tr.hover\:bg-slate-900\/60:hover,
+html.light tr.hover\:bg-slate-900\/40:hover,
+html.light tr.hover\:bg-slate-800\/40:hover,
+html.light .hover\:bg-slate-900\/60:hover,
+html.light .hover\:bg-slate-900\/40:hover,
+html.light .hover\:bg-slate-800\/40:hover,
+html.light .hover\:bg-slate-800\/80:hover {
+  background-color: #f1f5f9 !important;
+}
+
+html.light tbody tr.drawer-row,
+html.light tbody tr.drawer-row:hover {
+  background-color: #f8fafc !important;
+}
+
+html.light .group:hover .group-hover\:text-white {
+  color: #0f172a !important;
+}
+
+html.light .group:hover .group-hover\:text-indigo-300 {
+  color: #4f46e5 !important;
+}
+
+html.light .hover\:bg-slate-800:hover,
+html.light .hover\:bg-slate-800\/80:hover,
+html.light .hover\:bg-slate-800\/60:hover,
+html.light .hover\:bg-slate-800\/40:hover,
+html.light .hover\:bg-slate-900:hover,
+html.light .hover\:bg-slate-900\/80:hover,
+html.light .hover\:bg-slate-900\/60:hover,
+html.light .hover\:bg-slate-900\/40:hover,
+html.light .hover\:bg-slate-700:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* In light mode, cancel buttons, icons, table action links with hover:text-white turn dark slate, not white */
+html.light .hover\:text-white:hover:not(.bg-indigo-600):not(.bg-indigo-500):not(.bg-purple-600):not(.bg-purple-500):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-rose-600):not(.bg-rose-500):not([class*="bg-gradient-"]),
+html.light button.hover\:text-white:hover:not(.bg-indigo-600):not(.bg-indigo-500):not(.bg-purple-600):not(.bg-purple-500):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-rose-600):not(.bg-rose-500):not([class*="bg-gradient-"]),
+html.light a.hover\:text-white:hover:not(.bg-indigo-600):not(.bg-indigo-500):not(.bg-purple-600):not(.bg-purple-500):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-rose-600):not(.bg-rose-500):not([class*="bg-gradient-"]) {
+  color: #0f172a !important;
+}
+
+html.light .hover\:text-indigo-300:hover,
+html.light a.hover\:text-indigo-300:hover,
+html.light button.hover\:text-indigo-300:hover {
+  color: #3730a3 !important;
+}
+
+html.light .hover\:text-purple-300:hover,
+html.light a.hover\:text-purple-300:hover,
+html.light button.hover\:text-purple-300:hover {
+  color: #6b21a8 !important;
+}
+
+html.light .hover\:text-rose-300:hover,
+html.light a.hover\:text-rose-300:hover,
+html.light button.hover\:text-rose-300:hover {
+  color: #9f1239 !important;
+}
+
+/* Modal backdrop in light mode */
+html.light .fixed.inset-0.bg-slate-950\/80 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Header & Studio Selector in light mode */
+html.light header {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light header select {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light header .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.light header .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Sidebar in light mode */
+html.light aside {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Inactive links default color */
+html.light aside a:not(.bg-purple-600):not(.bg-indigo-600) {
+  color: #334155 !important;
+  font-weight: 500;
+}
+
+html.light aside a:not(.bg-purple-600):not(.bg-indigo-600) * {
+  color: inherit !important;
+}
+
+/* Inactive SaaS Admin links on hover: soft purple background + dark purple text */
+html.light aside a[href*="saas-admin"]:not(.bg-purple-600):hover {
+  background-color: #f5f3ff !important;
+  color: #6b21a8 !important; /* purple-800 - crisp, high-contrast dark purple */
+}
+
+html.light aside a[href*="saas-admin"]:not(.bg-purple-600):hover * {
+  color: #6b21a8 !important;
+  stroke: #6b21a8 !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Inactive Studio links on hover: soft indigo background + dark indigo text */
+html.light aside a:not([href*="saas-admin"]):not(.bg-indigo-600):hover {
+  background-color: #eef2ff !important;
+  color: #3730a3 !important; /* indigo-800 - crisp, high-contrast dark indigo */
+}
+
+html.light aside a:not([href*="saas-admin"]):not(.bg-indigo-600):hover * {
+  color: #3730a3 !important;
+  stroke: #3730a3 !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* ACTIVE items in sidebar: ALWAYS maintain solid vibrant background + pure white text even on hover */
+html.light aside a.bg-purple-600,
+html.light a.bg-purple-600 {
+  background-color: #9333ea !important; /* vibrant purple-600 */
+  color: #ffffff !important;
+}
+
+html.light aside a.bg-purple-600:hover,
+html.light a.bg-purple-600:hover {
+  background-color: #7e22ce !important;
+  color: #ffffff !important;
+}
+
+html.light aside a.bg-purple-600 *,
+html.light aside a.bg-purple-600:hover *,
+html.light a.bg-purple-600 *,
+html.light a.bg-purple-600:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light aside a.bg-indigo-600,
+html.light a.bg-indigo-600 {
+  background-color: #4f46e5 !important; /* vibrant indigo-600 */
+  color: #ffffff !important;
+}
+
+html.light aside a.bg-indigo-600:hover,
+html.light a.bg-indigo-600:hover {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+html.light aside a.bg-indigo-600 *,
+html.light aside a.bg-indigo-600:hover *,
+html.light a.bg-indigo-600 *,
+html.light a.bg-indigo-600:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Primary solid & action buttons in light mode */
+html.light button.bg-indigo-600,
+html.light a.bg-indigo-600 {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-indigo-600 *,
+html.light a.bg-indigo-600 * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-indigo-600:hover,
+html.light button.hover\:bg-indigo-500:hover,
+html.light button.hover\:bg-indigo-600:hover,
+html.light button.hover\:bg-indigo-700:hover,
+html.light a.bg-indigo-600:hover,
+html.light a.hover\:bg-indigo-500:hover,
+html.light a.hover\:bg-indigo-600:hover,
+html.light a.hover\:bg-indigo-700:hover {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+}
+
+html.light button.bg-indigo-600:hover *,
+html.light button.hover\:bg-indigo-500:hover *,
+html.light button.hover\:bg-indigo-600:hover *,
+html.light button.hover\:bg-indigo-700:hover *,
+html.light a.bg-indigo-600:hover *,
+html.light a.hover\:bg-indigo-500:hover *,
+html.light a.hover\:bg-indigo-600:hover *,
+html.light a.hover\:bg-indigo-700:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-purple-600,
+html.light a.bg-purple-600 {
+  background-color: #9333ea !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-purple-600 *,
+html.light a.bg-purple-600 * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-purple-600:hover,
+html.light button.hover\:bg-purple-500:hover,
+html.light button.hover\:bg-purple-600:hover,
+html.light button.hover\:bg-purple-700:hover,
+html.light a.bg-purple-600:hover,
+html.light a.hover\:bg-purple-500:hover {
+  background-color: #7e22ce !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35) !important;
+}
+
+html.light button.bg-purple-600:hover *,
+html.light button.hover\:bg-purple-500:hover *,
+html.light button.hover\:bg-purple-600:hover *,
+html.light button.hover\:bg-purple-700:hover *,
+html.light a.bg-purple-600:hover *,
+html.light a.hover\:bg-purple-500:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-emerald-600,
+html.light button.bg-emerald-500 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-emerald-600 *,
+html.light button.bg-emerald-500 * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-emerald-600:hover,
+html.light button.bg-emerald-500:hover,
+html.light button.hover\:bg-emerald-400:hover,
+html.light button.hover\:bg-emerald-500:hover {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-emerald-600:hover *,
+html.light button.bg-emerald-500:hover *,
+html.light button.hover\:bg-emerald-400:hover *,
+html.light button.hover\:bg-emerald-500:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-rose-600,
+html.light button.bg-rose-500 {
+  background-color: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-rose-600 *,
+html.light button.bg-rose-500 * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light button.bg-rose-600:hover,
+html.light button.bg-rose-500:hover,
+html.light button.hover\:bg-rose-500:hover {
+  background-color: #be123c !important;
+  color: #ffffff !important;
+}
+
+html.light button.bg-rose-600:hover *,
+html.light button.bg-rose-500:hover *,
+html.light button.hover\:bg-rose-500:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light aside p.text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Scrollbars in light mode */
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Specific solid & gradient buttons, brand logo badges, and actions that MUST retain crisp white text & icons in light mode */
+html.light button[class*="bg-gradient-"],
+html.light button[class*="bg-gradient-"] *,
+html.light a[class*="bg-gradient-"],
+html.light a[class*="bg-gradient-"] *,
+html.light div[class*="bg-gradient-"].text-white,
+html.light div[class*="bg-gradient-"].text-white *,
+html.light div[class*="bg-gradient-"] svg,
+html.light [class*="bg-gradient-"].text-white,
+html.light [class*="bg-gradient-"].text-white *,
+html.light button.bg-indigo-600,
+html.light button.bg-indigo-600 *,
+html.light button.bg-indigo-500,
+html.light button.bg-indigo-500 *,
+html.light button.bg-purple-600,
+html.light button.bg-purple-600 *,
+html.light button.bg-violet-600,
+html.light button.bg-violet-600 *,
+html.light button.bg-emerald-600,
+html.light button.bg-emerald-600 *,
+html.light button.bg-rose-600,
+html.light button.bg-rose-600 *,
+html.light a.bg-indigo-600,
+html.light a.bg-indigo-600 *,
+html.light a.bg-purple-600,
+html.light a.bg-purple-600 *,
+html.light .bg-indigo-600.text-white,
+html.light .bg-indigo-600.text-white *,
+html.light .bg-purple-600.text-white,
+html.light .bg-purple-600.text-white *,
+html.light button[type="submit"]:not(.bg-slate-100):not(.bg-white):not(.bg-slate-200),
+html.light button[type="submit"]:not(.bg-slate-100):not(.bg-white):not(.bg-slate-200) *,
+html.light .force-text-white,
+html.light .force-text-white *,
+html.light .preview-contrast-btn,
+html.light .preview-contrast-btn *,
+html.light .btn-studio-theme,
+html.light .btn-studio-theme * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: none;
+}
+
+/* Notification Drawer in light mode */
+html.light .fixed.inset-y-0.right-0 aside {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: -4px 0 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .fixed.inset-y-0.right-0 aside .bg-slate-900\/90 {
+  background-color: #ffffff !important;
+}
+
+html.light .fixed.inset-y-0.right-0 aside .bg-slate-800\/60,
+html.light .fixed.inset-y-0.right-0 aside .bg-slate-800\/50,
+html.light .fixed.inset-y-0.right-0 aside .bg-slate-800 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light .fixed.inset-y-0.right-0 aside .text-white {
+  color: #0f172a !important;
+}
+
+html.light .fixed.inset-y-0.right-0 aside .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .fixed.inset-y-0.right-0 aside .text-slate-400 {
+  color: #64748b !important;
+}
+
+
+/* ==========================================================================
+   DYNAMIC STUDIO THEME ENGINE (Presets & Bespoke Custom Colors)
+   ========================================================================== */
+:root {
+  --studio-primary: #d97706;
+  --studio-primary-hover: #bf6905;
+  --studio-primary-rgb: 217, 119, 6;
+  --studio-primary-contrast: #ffffff;
+  --studio-primary-border: transparent;
+  --studio-primary-hover-border: transparent;
+  --studio-accent: #ea580c;
+  --studio-accent-hover: #ce4d0b;
+  --studio-accent-rgb: 234, 88, 12;
+  --studio-accent-contrast: #ffffff;
+  --studio-gradient: linear-gradient(135deg, var(--studio-primary), var(--studio-accent));
+  --studio-light-bg: #fffbeb;
+}
+
+::selection {
+  background-color: var(--studio-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Dynamic Buttons & Interactive Elements across themes */
+[data-studio-theme] button.bg-indigo-600,
+[data-studio-theme] a.bg-indigo-600,
+[data-studio-theme] .btn-studio-theme {
+  background-color: var(--studio-primary) !important;
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  border: 1px solid var(--studio-primary-border, transparent) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-studio-theme] button.bg-indigo-600 *,
+[data-studio-theme] a.bg-indigo-600 *,
+[data-studio-theme] .btn-studio-theme * {
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  stroke: var(--studio-primary-contrast, #ffffff) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+[data-studio-theme] button.bg-indigo-600:hover,
+[data-studio-theme] a.bg-indigo-600:hover,
+[data-studio-theme] .hover\:bg-indigo-500:hover,
+[data-studio-theme] .hover\:bg-indigo-600:hover,
+[data-studio-theme] .hover\:bg-indigo-700:hover,
+[data-studio-theme] .btn-studio-theme:hover {
+  background-color: var(--studio-primary-hover) !important;
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  border-color: var(--studio-primary-hover-border, var(--studio-primary-border, transparent)) !important;
+}
+
+[data-studio-theme] button.bg-indigo-600:hover *,
+[data-studio-theme] a.bg-indigo-600:hover *,
+[data-studio-theme] .hover\:bg-indigo-500:hover *,
+[data-studio-theme] .hover\:bg-indigo-600:hover *,
+[data-studio-theme] .hover\:bg-indigo-700:hover *,
+[data-studio-theme] .btn-studio-theme:hover * {
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  stroke: var(--studio-primary-contrast, #ffffff) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Active navigation item pill */
+[data-studio-theme] a.bg-indigo-600.text-white,
+[data-studio-theme] aside a.bg-indigo-600 {
+  background-color: var(--studio-primary) !important;
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  border: 1px solid var(--studio-primary-border, transparent) !important;
+}
+
+[data-studio-theme] a.bg-indigo-600.text-white *,
+[data-studio-theme] aside a.bg-indigo-600 * {
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  stroke: var(--studio-primary-contrast, #ffffff) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+[data-studio-theme] a.bg-indigo-600.text-white:hover,
+[data-studio-theme] aside a.bg-indigo-600:hover {
+  background-color: var(--studio-primary-hover) !important;
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  border-color: var(--studio-primary-hover-border, var(--studio-primary-border, transparent)) !important;
+}
+
+[data-studio-theme] a.bg-indigo-600.text-white:hover *,
+[data-studio-theme] aside a.bg-indigo-600:hover * {
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  stroke: var(--studio-primary-contrast, #ffffff) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Gradients that use primary brand colors */
+[data-studio-theme] [class*="bg-gradient-to-tr from-indigo-600"],
+[data-studio-theme] [class*="bg-gradient-to-r from-indigo-600"] {
+  background-image: var(--studio-gradient) !important;
+}
+
+/* Text and border accents */
+[data-studio-theme] .text-indigo-600,
+[data-studio-theme] .text-indigo-500 {
+  color: var(--studio-primary) !important;
+}
+
+[data-studio-theme] .border-indigo-500,
+[data-studio-theme] .border-indigo-600 {
+  border-color: var(--studio-primary) !important;
+}
+
+[data-studio-theme] .shadow-indigo-600\/30,
+[data-studio-theme] .shadow-indigo-600\/25,
+[data-studio-theme] .shadow-indigo-600\/20 {
+  box-shadow: 0 10px 15px -3px rgba(var(--studio-primary-rgb), 0.28) !important;
+}
+
+/* Light mode overrides for dynamic studio theme */
+html.light[data-studio-theme] button.bg-indigo-600,
+html.light[data-studio-theme] a.bg-indigo-600,
+html.light[data-studio-theme] .btn-studio-theme,
+html.light[data-studio-theme] aside a.bg-indigo-600 {
+  background-color: var(--studio-primary) !important;
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  border: 1px solid var(--studio-primary-border, transparent) !important;
+}
+
+html.light[data-studio-theme] button.bg-indigo-600 *,
+html.light[data-studio-theme] a.bg-indigo-600 *,
+html.light[data-studio-theme] .btn-studio-theme *,
+html.light[data-studio-theme] aside a.bg-indigo-600 * {
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  stroke: var(--studio-primary-contrast, #ffffff) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+html.light[data-studio-theme] button.bg-indigo-600:hover,
+html.light[data-studio-theme] a.bg-indigo-600:hover,
+html.light[data-studio-theme] button.hover\:bg-indigo-500:hover,
+html.light[data-studio-theme] button.hover\:bg-indigo-600:hover,
+html.light[data-studio-theme] button.hover\:bg-indigo-700:hover,
+html.light[data-studio-theme] a.hover\:bg-indigo-500:hover,
+html.light[data-studio-theme] a.hover\:bg-indigo-600:hover,
+html.light[data-studio-theme] a.hover\:bg-indigo-700:hover,
+html.light[data-studio-theme] .hover\:bg-indigo-500:hover,
+html.light[data-studio-theme] .hover\:bg-indigo-600:hover,
+html.light[data-studio-theme] .hover\:bg-indigo-700:hover,
+html.light[data-studio-theme] .btn-studio-theme:hover,
+html.light[data-studio-theme] aside a.bg-indigo-600:hover {
+  background-color: var(--studio-primary-hover) !important;
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  border-color: var(--studio-primary-hover-border, var(--studio-primary-border, transparent)) !important;
+}
+
+html.light[data-studio-theme] button.bg-indigo-600:hover *,
+html.light[data-studio-theme] a.bg-indigo-600:hover *,
+html.light[data-studio-theme] button.hover\:bg-indigo-500:hover *,
+html.light[data-studio-theme] button.hover\:bg-indigo-600:hover *,
+html.light[data-studio-theme] button.hover\:bg-indigo-700:hover *,
+html.light[data-studio-theme] a.hover\:bg-indigo-500:hover *,
+html.light[data-studio-theme] a.hover\:bg-indigo-600:hover *,
+html.light[data-studio-theme] a.hover\:bg-indigo-700:hover *,
+html.light[data-studio-theme] .hover\:bg-indigo-500:hover *,
+html.light[data-studio-theme] .hover\:bg-indigo-600:hover *,
+html.light[data-studio-theme] .hover\:bg-indigo-700:hover *,
+html.light[data-studio-theme] .btn-studio-theme:hover *,
+html.light[data-studio-theme] aside a.bg-indigo-600:hover * {
+  color: var(--studio-primary-contrast, #ffffff) !important;
+  stroke: var(--studio-primary-contrast, #ffffff) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Inactive Studio links on hover in light mode under dynamic studio theme */
+html.light[data-studio-theme] aside a:not([href*="saas-admin"]):not(.bg-indigo-600):hover {
+  background-color: var(--studio-light-bg, #eef2ff) !important;
+  color: var(--studio-primary) !important;
+}
+
+html.light[data-studio-theme] aside a:not([href*="saas-admin"]):not(.bg-indigo-600):hover * {
+  color: var(--studio-primary) !important;
+  stroke: var(--studio-primary) !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Universal guard: In light mode, button & active link inner elements always inherit transparent background */
+html.light button *,
+html.light button:hover *,
+html.light a[class*="bg-indigo-600"] *,
+html.light a[class*="bg-indigo-600"]:hover *,
+html.light aside a.bg-indigo-600 *,
+html.light aside a.bg-indigo-600:hover * {
+  background-color: transparent;
+}
+
+html.light[data-studio-theme] .text-indigo-600,
+html.light[data-studio-theme] .text-indigo-500 {
+  color: var(--studio-primary) !important;
+}
+
+/* ==========================================================================
+   OFFICIAL TAX INVOICE PRINT & PDF EXPORT SYSTEM
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+
+  /* Reset global page styles for printing */
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide everything on the page except the printable invoice container */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Unhide printable invoice or expense statement and all its children */
+  #printable-invoice,
+  #printable-invoice *,
+  #printable-statement,
+  #printable-statement * {
+    visibility: visible !important;
+  }
+
+  /* Break out from modal container and overlay directly onto print canvas */
+  #printable-invoice,
+  #printable-statement {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    z-index: 999999 !important;
+  }
+
+  /* Neutralize all modal fixed overlays and scroll containers during print */
+  .fixed,
+  .relative,
+  div[class*="backdrop"],
+  div[class*="overflow-y-auto"],
+  div[class*="overflow-hidden"],
+  div[class*="glass-panel"] {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Force clean black/charcoal typography and sharp borders */
+  #printable-invoice table,
+  #printable-statement table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  #printable-invoice tr,
+  #printable-statement tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Strictly hide all UI controls and interactive buttons */
+  .print\:hidden,
+  .no-print,
+  button,
+  nav,
+  aside,
+  header,
+  .animate-spin {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
